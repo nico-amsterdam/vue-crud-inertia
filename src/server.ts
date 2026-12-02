@@ -90,7 +90,7 @@ function buildCsp(c: Context<AppEnv>, nonce: string): string {
     isDev
       ? `script-src 'self' ${viteOrigin} http://localhost:${honoPort}`
       : `script-src 'nonce-${nonce}' 'strict-dynamic' 'self'`,
-    // 'unsafe-inline' for style attributes (Vue/Iconify); compiled styles are external.
+    // 'unsafe-inline' style attributes: Vite ErrorOverlay & Inertia injectCSS (progress bar & spinner).
     "style-src 'self' 'unsafe-inline'",
     isDev ? `img-src 'self' ${viteOrigin} ${externalImages}` : `img-src 'self' ${externalImages}`,
     "font-src 'self'",
