@@ -89,7 +89,7 @@ function buildCsp(c: Context<AppEnv>, nonce: string): string {
     // Vite serves the modules (and the HMR websocket) from its own origin in dev.
     isDev
       ? `script-src 'self' ${viteOrigin} http://localhost:${honoPort}`
-      : `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' 'unsafe-inline'`,
+      : `script-src 'nonce-${nonce}' 'strict-dynamic' 'self'`,
     // 'unsafe-inline' for style attributes (Vue/Iconify); compiled styles are external.
     "style-src 'self' 'unsafe-inline'",
     isDev ? `img-src 'self' ${viteOrigin} ${externalImages}` : `img-src 'self' ${externalImages}`,
